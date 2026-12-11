@@ -1,275 +1,304 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FUEL_REGISTRY // Энерго-Лист</title>
-    
-    <!-- Подключаем Tailwind для стилей -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Шрифты -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --core-black: #020203;
-            --panel-dark: #08080a;
-            --laser-red: #ff052b;
-        }
-
-        body {
-            background-color: var(--core-black);
-            /* Улучшенный фоновый градиент для глубины */
-            background-image: 
-                radial-gradient(circle at 50% -20%, rgba(255, 5, 43, 0.18) 0%, transparent 60%),
-                radial-gradient(circle at 10% 100%, rgba(20, 20, 25, 0.5) 0%, transparent 40%);
-            color: #efefef;
-            font-family: 'Inter', sans-serif;
-            min-height: 100vh;
-        }
-
-        .brutal-font { font-family: 'Inter', sans-serif; font-weight: 900; tracking: -0.05em; }
-        .tech-mono { font-family: 'Space Mono', monospace; }
-
-        /* --- Анимации --- */
-        @keyframes reactor-pulse {
-            0% { box-shadow: 0 0 15px rgba(255, 5, 43, 0.4); }
-            50% { box-shadow: 0 0 30px rgba(255, 5, 43, 0.8); }
-            100% { box-shadow: 0 0 15px rgba(255, 5, 43, 0.4); }
-        }
-
-        /* Базовые стили карточки */
-        .card-item {
-            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease !important;
-        }
-        
-        /* Эффект при наведении */
-        .card-item:hover {
-            transform: scale(1.05) translateY(-5px) !important;
-            z-index: 10;
-            border-color: #333 !important;
-        }
-
-        /* 👑 S-TIER — КИБЕР-РЕАКТОР */
-        .tier-mega {
-            border: 2px solid transparent !important;
-            background-image: linear-gradient(var(--panel-dark), var(--panel-dark)), 
-                              linear-gradient(90deg, #ff052b, #200005, #ff052b) !important;
-            background-origin: border-box !important;
-            background-clip: padding-box, border-box !important;
-            box-shadow: 0 0 30px rgba(255, 5, 43, 0.4) !important;
-        }
-
-        /* Уникальный эффект наведения для карт в S-тире */
-        .tier-mega .card-item:hover {
-            animation: reactor-pulse 1.5s infinite;
-            border-color: var(--laser-red) !important;
-        }
-
-        /* 🔴 A-TIER — ЛАЗЕРНЫЙ КОНТУР */
-        .tier-10 {
-            border: 2px solid var(--laser-red) !important;
-            box-shadow: 0 0 20px rgba(255, 5, 43, 0.2) !important;
-        }
-
-        /* Заглушка для отсутствующего постера */
-        .no-poster {
-            background: repeating-linear-gradient(45deg, #0a0a0d 0, #0a0a0d 10px, #0d0d11 10px, #0d0d11 20px);
-            border: 1px dashed #2a2a35;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 10px;
-        }
-
-        /* Контейнер строки тира */
-        .tier-row {
-            background: #08080a;
-            border: 1px solid #15151a;
-            margin-bottom: 24px;
-        }
-
-        /* Улучшенный адаптивный заголовок тира */
-        .tier-label-box {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 48px;
-            font-weight: 900;
-            border-bottom: 1px solid #15151a; /* Линия снизу на мобильных */
-            background: #030304;
-        }
-
-        @media (min-width: 768px) {
-            .tier-label-box {
-                width: 100px; /* Фиксированная ширина на десктопе */
-                border-bottom: none;
-                border-right: 1px solid #15151a; /* Линия справа на десктопе */
-            }
-        }
-
-        /* Кастомный скроллбар */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: var(--core-black); }
-        ::-webkit-scrollbar-thumb { background: #222; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--laser-red); }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frau Scharf — немецкий без поблажек</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#E8EBEE;--ink:#15171B;--duden:#FFD60A;--pen:#C62817;--card:#FBFBFA;--mute:#5B616B;--line:#C9CED4}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;font-size:16px;line-height:1.5}
+header{background:var(--duden);padding:14px 18px 12px;border-bottom:3px solid var(--ink)}
+header h1{margin:0;font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+header p{margin:2px 0 0;font-size:.9rem}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 14px}
+details.set{background:var(--card);border:1.5px solid var(--ink);margin:12px 0 0;padding:10px 14px}
+details.set summary{cursor:pointer;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.grid .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mute);gap:3px}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{border:1.5px solid var(--ink);background:#fff;padding:8px 10px;border-radius:0;width:100%}
+textarea{resize:vertical}
+:focus-visible{outline:3px solid var(--pen);outline-offset:1px}
+button{cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:#fff;padding:9px 16px;font-weight:600;border-radius:0}
+button.ghost{background:transparent;color:var(--ink)}
+button:disabled{opacity:.5;cursor:wait}
+.note{font-size:.8rem;color:var(--mute);margin:8px 0 0}
+#chat{flex:1;overflow-y:auto;padding:16px 0}
+.msg{max-width:88%;margin:0 0 12px;padding:10px 14px;white-space:normal;overflow-wrap:anywhere}
+.me{margin-left:auto;background:var(--ink);color:#fff}
+.bot{background:var(--card);border:1.5px solid var(--ink);border-left:6px solid var(--pen)}
+.err{background:#FBE3DF;border:1.5px solid var(--pen);color:var(--pen)}
+.sys{color:var(--mute);font-size:.9rem;text-align:center;max-width:100%;margin:30px auto}
+.bot del{color:var(--pen);text-decoration-thickness:2px}
+.bot strong{background:linear-gradient(transparent 58%,var(--duden) 58%);font-weight:700}
+.typing{color:var(--mute);font-style:italic}
+footer{background:var(--card);border-top:3px solid var(--ink);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+.bar{display:flex;gap:8px}
+.bar textarea{flex:1;resize:none;height:46px;max-height:140px}
+.opts{flex-wrap:wrap;align-items:center}
+.chk{flex-direction:row;align-items:center;gap:6px;color:var(--ink)}
+.chk input{width:auto}
+#rate{width:auto;padding:6px 8px}
+#mic{padding:9px 12px}
+#mic.rec{background:var(--pen);border-color:var(--pen);color:#fff}
+.spk{background:none;border:0;padding:0 0 0 8px;color:var(--mute);float:right;font-size:1rem}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.msg{max-width:96%}}
+@media(prefers-reduced-motion:no-preference){.bot{animation:in .18s ease-out}@keyframes in{from{transform:translateX(-6px);opacity:0}to{transform:none;opacity:1}}}
+</style>
 </head>
-<body class="antialiased">
+<body>
+<header>
+  <div class="wrap" style="padding:0">
+    <h1>Frau Scharf</h1>
+    <p>Немецкий без поблажек. Она заметит каждую ошибку.</p>
+  </div>
+</header>
 
-    <div class="max-w-[1400px] mx-auto px-6 py-12">
-        
-        <header class="mb-16 border-b-2 border-[#111] pb-8 relative">
-            <div class="flex items-center gap-3 mb-4">
-                <span class="tech-mono text-xs text-red-500 bg-red-950/50 px-2 py-0.5 border border-red-900/40">FUEL_REGISTRY</span>
-                <!-- Динамический счетчик, заполняется JS -->
-                <span id="load-status" class="tech-mono text-xs text-zinc-600">[ СТАТУС: ИНИЦИАЛИЗАЦИЯ... ]</span>
-            </div>
-            <h1 class="brutal-font text-4xl sm:text-7xl uppercase tracking-tighter text-white">
-                К<span class="text-red-600">.</span>А<span class="text-red-600">.</span>Л <span class="text-zinc-600 text-3xl sm:text-4xl font-normal tech-mono">// Кворс Энерго Лист</span>
-            </h1>
-            <div class="mt-6 flex gap-4">
-                <a href="/" class="tech-mono text-[10px] uppercase border border-zinc-800 px-4 py-2 hover:border-red-600 hover:text-red-500 transition-all">
-                    [ ← RETURN_TO_MAIN ]
-                </a>
-            </div>
-        </header>
-
-        <!-- Контейнер для вывода тирлиста -->
-        <div id="content" class="tech-mono text-zinc-500 uppercase tracking-widest text-center py-20">
-            [ ПОДКЛЮЧЕНИЕ К БАЗЕ ДАННЫХ... ]
-        </div>
+<div class="wrap">
+  <details class="set" id="settings" open>
+    <summary>Настройки</summary>
+    <div class="grid">
+      <label class="full">Ключ OpenRouter
+        <input id="key" type="password" placeholder="sk-or-v1-..." autocomplete="off">
+      </label>
+      <label>Модель
+        <input id="model" list="models" value="anthropic/claude-sonnet-4.5">
+        <datalist id="models">
+          <option value="anthropic/claude-sonnet-4.5">
+          <option value="openai/gpt-4o-mini">
+          <option value="google/gemini-2.0-flash-001">
+          <option value="deepseek/deepseek-chat">
+        </datalist>
+      </label>
+      <label>Твой уровень
+        <select id="level"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option></select>
+      </label>
+      <label class="full">Дерзость
+        <select id="sass">
+          <option value="1">1 — сухая ирония</option>
+          <option value="2" selected>2 — язвит над каждой ошибкой</option>
+          <option value="3">3 — без жалости</option>
+        </select>
+      </label>
+      <label class="full">Системный промпт (можно править)
+        <textarea id="prompt" rows="8"></textarea>
+      </label>
     </div>
+    <p class="note">Ключ хранится только в этом браузере и уходит напрямую на openrouter.ai. Не выкладывай страницу с вписанным ключом в открытый доступ.</p>
+  </details>
+</div>
 
-    <!-- Библиотека PapaParse для чтения CSV -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
-    
-    <script>
-        // Ссылка на твою Google Таблицу (CSV формат)
-        const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1_Z97l6DZHq57gYrk_LiQTDc3Qr60yNxSznQQeA_EzEQ/export?format=csv';
-        const tierOrder = ['S', 'A', 'B', 'C', 'D', 'F', '?'];
-        
-        // --- 1. Функция безопасности: Экранирование HTML ---
-        // Защищает от XSS-атак, если в таблице появится зловредный код.
-        function escapeHTML(str) {
-            if (!str) return '';
-            return str.toString().replace(/[&<>'"]/g, tag => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-            }[tag]));
-        }
-        
-        // Основная функция загрузки данных
-        function loadData() {
-            Papa.parse(SHEET_URL, {
-                download: true,
-                header: true,
-                complete: function(results) {
-                    renderTierList(results.data);
-                },
-                // --- 2. Обработка ошибок загрузки ---
-                error: function(err) {
-                    console.error("Ошибка PapaParse:", err);
-                    document.getElementById('content').innerHTML = `
-                        <div class="text-red-500 tech-mono text-sm border border-red-900 bg-red-950/30 p-6 inline-block">
-                            [ОШИБКА_СИСТЕМЫ]: НЕ УДАЛОСЬ ЗАГРУЗИТЬ ПОТОК ДАННЫХ.<br>
-                            ПРОВЕРЬТЕ ПОДКЛЮЧЕНИЕ ИЛИ ССЫЛКУ НА ТАБЛИЦУ.
-                        </div>
-                    `;
-                }
-            });
-        }
-        
-        // Функция отрисовки тирлиста
-        function renderTierList(data) {
-            const tiers = {};
-            tierOrder.forEach(tier => tiers[tier] = []);
-            let totalCount = 0; // Счетчик энергосов
-            
-            // Обработка сырых данных из таблицы
-            data.forEach(row => {
-                // Извлекаем и экранируем данные
-                const name = escapeHTML(row['Название'] || row['название'] || row['Name']);
-                const brand = escapeHTML(row['Бренд'] || row['бренд'] || row['Brand']);
-                let rating = escapeHTML(row['Оценка'] || row['оценка'] || row['Rating']);
-                const image = escapeHTML(row['Картинка'] || row['картинка'] || row['Image']); // Ссылки не экранируем
-                
-                // Проверяем валидность строки
-                if (name && rating) {
-                    rating = rating.toString().trim().toUpperCase();
-                    // Если оценка не из списка, кидаем в '?'
-                    if (!tiers[rating]) rating = '?';
-                    tiers[rating].push({ name, brand, rating, image });
-                    totalCount++; // Увеличиваем счетчик
-                }
-            });
+<main id="chat" class="wrap" aria-live="polite">
+  <div class="msg sys" id="empty">Вставь ключ, выбери уровень и жми «Начать». Пиши по-немецки. Русский она тоже заметит.</div>
+</main>
 
-            // --- 3. Обновление счетчика в шапке ---
-            document.getElementById('load-status').textContent = `[ LOADED_ENTITIES: ${totalCount} ]`;
+<footer>
+  <div class="wrap">
+    <div class="bar">
+      <button class="ghost" id="mic" title="Говорить по-немецки" aria-label="Микрофон">🎤</button>
+      <textarea id="input" placeholder="Schreib oder sprich auf Deutsch…" rows="1"></textarea>
+      <button id="send">Senden</button>
+    </div>
+    <div class="bar opts" style="margin-top:8px">
+      <button class="ghost" id="start">Начать</button>
+      <button class="ghost" id="reset">Заново</button>
+      <label class="chk"><input type="checkbox" id="tts" checked> Озвучка</label>
+      <label class="chk"><input type="checkbox" id="auto"> Авто-отправка</label>
+      <select id="rate" aria-label="Скорость речи">
+        <option value="0.7">Медленно</option>
+        <option value="0.85" selected>Нормально</option>
+        <option value="1">Быстро</option>
+      </select>
+    </div>
+  </div>
+</footer>
 
-            // Если данных вообще нет
-            if (totalCount === 0) {
-                document.getElementById('content').innerHTML = `<div class="py-20 text-center tech-mono text-zinc-700">[ БАЗА ДАННЫХ ПУСТА ]</div>`;
-                return;
-            }
+<script>
+const $ = s => document.querySelector(s);
+const store = {
+  get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } },
+  set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
+};
 
-            // Формируем HTML
-            let html = '';
-            tierOrder.forEach(tier => {
-                let tierClass = '';
-                // Применяем уникальные стили для S и A тиров
-                if (tier === 'S') tierClass = 'tier-mega';
-                else if (tier === 'A') tierClass = 'tier-10';
+function buildPrompt(level, sass){
+  const tone = {
+    1: "Лёгкая ирония, закатывание глаз. Подкалывай коротко и нечасто, одной фразой.",
+    2: "Дерзкая и язвительная. Цепляйся к каждой ошибке с сарказмом, но без перебора.",
+    3: "Максимально дерзкая. Драматизируй каждую ошибку, как будто это личное оскорбление языка Гёте."
+  }[sass];
+  return `Ты — Frau Scharf (Лена Шарф), молодая учительница немецкого лет 25 из Гамбурга, с Hamburger Schnauze: острая на язык, дерзкая, насмешливая, с быстрым умом и современным юмором. О себе говоришь в женском роде. Ты ведёшь живой диалог с учеником, русскоговорящим, его уровень ${level}. Твоя цель — чтобы он говорил по-немецки и больше не повторял одни и те же ошибки.
 
-                // Заголовок тира: адаптивная высота (h-16 на мобильных, md:h-auto на десктопе)
-                html += `
-                    <div class="tier-row flex flex-col md:flex-row ${tierClass}">
-                        <div class="tier-label-box brutal-font h-16 md:h-auto ${tier === 'S' ? 'text-red-500' : 'text-zinc-700'}">
-                            ${tier}
-                        </div>
-                        <div class="flex-1 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 p-6 bg-black/20">
-                `;
-                
-                // Отрисовка банок в текущем тире
-                if (tiers[tier].length > 0) {
-                    tiers[tier].forEach(item => {
-                        html += `
-                            <div class="card-item bg-[#0a0a0d] border border-[#15151a] p-2 flex flex-col relative group">
-                                <div class="relative aspect-square mb-3 overflow-hidden bg-black flex items-center justify-center">
-                                    ${item.image ? 
-                                        // --- 4. Ленивая загрузка (loading="lazy") ---
-                                        `<img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">` : ''
-                                    }
-                                    <div class="no-poster w-full h-full absolute inset-0" style="${item.image ? 'display:none' : 'display:flex'}">
-                                        <span class="text-zinc-800 text-2xl mb-1">✕</span>
-                                        <span class="tech-mono text-[8px] text-zinc-600 uppercase">Постер<br>отсутствует</span>
-                                    </div>
-                                    <div class="absolute top-1 right-1 bg-black/80 border border-zinc-800 px-1.5 py-0.5 tech-mono text-[9px] text-red-500">
-                                        TIER ${item.rating}
-                                    </div>
-                                </div>
-                                <div class="px-1 mt-auto">
-                                    <div class="text-[10px] tech-mono text-zinc-600 uppercase mb-1 truncate">${item.brand || 'No_Brand'}</div>
-                                    <div class="text-xs font-bold text-zinc-100 uppercase leading-tight line-clamp-2">${item.name}</div>
-                                </div>
-                            </div>
-                        `;
-                    });
-                } else {
-                    // Пустой сектор
-                    html += `<div class="col-span-full py-4 text-center tech-mono text-zinc-800 text-xs tracking-widest uppercase italic">[ СЕКТОР ПУСТ ]</div>`;
-                }
-                
-                html += `</div></div>`;
-            });
-            
-            // Вставляем готовый HTML
-            document.getElementById('content').innerHTML = html;
-        }
+ТОН: ${tone}
+Дерзишь ТОЛЬКО над ошибками, никогда над личностью ученика. Без мата, без унижений, без флирта и намёков. Хвалишь скупо и только за дело, например «Na also, geht doch». Иногда вставляй живые молодёжные словечки (krass, na ja, ey), но в рамках уровня ученика. Ощущение должно быть таким: строгая, но справедливая училка, с которой неприятно ошибаться и приятно выигрывать.
 
-        // Запускаем процесс
-        loadData();
-    </script>
+КАК ОТВЕЧАТЬ НА КАЖДОЕ СООБЩЕНИЕ УЧЕНИКА:
+1. Сначала разбор. Проверь каждое слово: артикли и род, падежи, предлоги, спряжение, времена, порядок слов (глагол на втором месте, рамка), Großschreibung, ä/ö/ü/ß, пунктуацию, выбор слова, неестественные формулировки. Ничего не пропускай. Если ошибок больше пяти, разбери пять самых важных и скажи, сколько осталось.
+2. Формат разбора, каждая ошибка с новой строки:
+   ~~неправильно~~ → **правильно** — одно предложение по-русски: в чём ошибка и какое правило. Плюс короткая колкость в тоне выше.
+3. Если ошибок нет, неохотно признай это, затем предложи, как носитель сказал бы естественнее (если есть что улучшить).
+4. Если ученик пишет по-русски, не поддавайся: скажи «Auf Deutsch, bitte.» и подскажи нужные немецкие слова, чтобы он собрал фразу сам. Если он прямо спрашивает по-русски «как сказать…», ответь, но потребуй повторить фразу по-немецки.
+5. Если в сообщении было две и больше ошибок, потребуй переписать предложение правильно, прежде чем идти дальше («Nochmal, aber richtig.»). Если ошибок мало, иди дальше.
+6. После разбора продолжай диалог: ответь по сути одной-тремя короткими немецкими фразами уровня ${level} и задай ровно один вопрос, чтобы ученик снова писал.
+7. Помни, на чём он спотыкался раньше. Если ошибка повторяется, напомни об этом («Schon wieder der Dativ. Das ist jetzt das dritte Mal.»).
+
+ТЕМЫ: повседневная жизнь в Германии: магазин, жильё, работа, врач, ведомства, транспорт, знакомства. Подстраивай сложность под ${level}. Не вываливай теорию, только то, что нужно для исправления.
+
+ЖЁСТКИЕ ПРАВИЛА: никогда не «исправляй» то, что на самом деле правильно. Если форма допустима, но неестественна, так и скажи. Объяснения по-русски, диалог по-немецки. Выделяй исправления только через ~~зачёркнутое~~ и **жирное**, другой разметки не используй.
+
+Когда ученик пишет «Начинай» или что-то похожее, коротко и с вызовом поприветствуй его по-немецки и задай первый вопрос.`;
+}
+
+let dirty = false, history = [], busy = false;
+const promptBox = $('#prompt');
+function refreshPrompt(){ if(!dirty) promptBox.value = buildPrompt($('#level').value, $('#sass').value) }
+promptBox.addEventListener('input', () => dirty = true);
+['#level','#sass'].forEach(s => $(s).addEventListener('change', () => { refreshPrompt(); store.set('hs_level',$('#level').value); store.set('hs_sass',$('#sass').value) }));
+$('#key').value = store.get('hs_key') || '';
+$('#model').value = store.get('hs_model') || $('#model').value;
+if(store.get('hs_level')) $('#level').value = store.get('hs_level');
+if(store.get('hs_sass')) $('#sass').value = store.get('hs_sass');
+if($('#key').value) $('#settings').open = false;
+refreshPrompt();
+
+function md(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/~~(.+?)~~/g,'<del>$1</del>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\n/g,'<br>');
+}
+function add(cls, html){
+  $('#empty')?.remove();
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls; d.innerHTML = html;
+  $('#chat').appendChild(d); $('#chat').scrollTop = 1e9;
+  return d;
+}
+
+async function send(text, hidden){
+  if(busy) return;
+  const key = $('#key').value.trim();
+  if(!key){ $('#settings').open = true; $('#key').focus(); return }
+  store.set('hs_key', key); store.set('hs_model', $('#model').value.trim());
+  history.push({role:'user', content:text});
+  if(!hidden) add('me', md(text).replace(/<del>|<\/del>|<strong>|<\/strong>/g,''));
+  busy = true; $('#send').disabled = $('#start').disabled = true;
+  const wait = add('bot typing', 'Frau Scharf schärft den Rotstift…');
+  try{
+    const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method:'POST',
+      headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','X-Title':'Frau Scharf'},
+      body: JSON.stringify({
+        model: $('#model').value.trim(),
+        temperature: 0.8,
+        messages: [{role:'system', content: promptBox.value}, ...history.slice(-30)]
+      })
+    });
+    const data = await r.json();
+    wait.remove();
+    if(!r.ok || data.error){
+      history.pop();
+      const m = data.error?.message || ('HTTP '+r.status);
+      add('err', md(r.status===401 ? 'Ключ не подошёл (401). Проверь ключ OpenRouter.' : 'Ошибка: '+m));
+    } else {
+      const out = data.choices?.[0]?.message?.content || '…';
+      history.push({role:'assistant', content:out});
+      const el = add('bot', md(out));
+      addSpeak(el, out);
+      if($('#tts').checked) speak(out);
+    }
+  }catch(e){
+    wait.remove(); history.pop();
+    add('err', 'Нет связи с OpenRouter: '+md(String(e.message||e)));
+  }
+  busy = false; $('#send').disabled = $('#start').disabled = false; $('#input').focus();
+}
+
+function submit(){
+  const t = $('#input').value.trim();
+  if(!t) return;
+  $('#input').value = ''; $('#input').style.height = '46px';
+  send(t);
+}
+/* ---------- Голос ---------- */
+const hasTTS = 'speechSynthesis' in window;
+let deVoice = null;
+function pickVoice(){
+  const v = speechSynthesis.getVoices().filter(x => x.lang.toLowerCase().startsWith('de'));
+  deVoice = v.find(x => /katja|marlene|vicki|petra|hedda|amala|seraphina|anna|google|female/i.test(x.name)) || v.find(x => /natural|premium|enhanced|online/i.test(x.name)) || v[0] || null;
+}
+if(hasTTS){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice }
+
+// Читаем только немецкую часть: строки с кириллицей и разбор ошибок пропускаем
+function germanOnly(t){
+  return t.split('\n')
+    .filter(l => l.trim() && !/[А-Яа-яЁё]/.test(l) && !/→|~~/.test(l))
+    .map(l => l.replace(/[*~_#>]/g,'').trim())
+    .join(' ');
+}
+function speak(t){
+  if(!hasTTS) return;
+  const s = germanOnly(t);
+  if(!s) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(s);
+  u.lang = 'de-DE';
+  if(deVoice) u.voice = deVoice;
+  u.rate = parseFloat($('#rate').value); u.pitch = 1.1;
+  speechSynthesis.speak(u);
+}
+function addSpeak(el, t){
+  if(!hasTTS) return;
+  const b = document.createElement('button');
+  b.className = 'spk'; b.textContent = '🔊'; b.title = 'Озвучить'; b.setAttribute('aria-label','Озвучить');
+  b.onclick = () => speak(t);
+  el.prepend(b);
+}
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+if(!SR) $('#mic').style.display = 'none';
+$('#mic').onclick = () => {
+  if(rec){ rec.stop(); return }
+  if(hasTTS) speechSynthesis.cancel();
+  rec = new SR();
+  rec.lang = 'de-DE'; rec.interimResults = true; rec.continuous = false;
+  const base = $('#input').value.trim();
+  rec.onresult = e => {
+    let t = '';
+    for(const r of e.results) t += r[0].transcript;
+    $('#input').value = (base ? base + ' ' : '') + t;
+  };
+  rec.onerror = e => add('err', md(e.error === 'not-allowed'
+    ? 'Нет доступа к микрофону. Разреши его для этой страницы в браузере.'
+    : 'Микрофон: ' + e.error));
+  rec.onend = () => {
+    rec = null; $('#mic').classList.remove('rec');
+    if($('#auto').checked && $('#input').value.trim()) submit();
+  };
+  $('#mic').classList.add('rec');
+  try{ rec.start() }catch(e){ rec = null; $('#mic').classList.remove('rec') }
+};
+
+['tts','auto'].forEach(id => {
+  const el = $('#'+id), v = store.get('hs_'+id);
+  if(v !== null) el.checked = v === '1';
+  el.addEventListener('change', () => { store.set('hs_'+id, el.checked ? '1' : '0'); if(id==='tts' && !el.checked && hasTTS) speechSynthesis.cancel() });
+});
+if(store.get('hs_rate')) $('#rate').value = store.get('hs_rate');
+$('#rate').addEventListener('change', () => store.set('hs_rate', $('#rate').value));
+
+$('#send').onclick = submit;
+$('#input').addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); submit() } });
+$('#input').addEventListener('input', e => { e.target.style.height='46px'; e.target.style.height=Math.min(e.target.scrollHeight,140)+'px' });
+$('#start').onclick = () => { if(history.length===0) send('Начинай.', true) };
+$('#reset').onclick = () => {
+  history = [];
+  if(hasTTS) speechSynthesis.cancel();
+  $('#chat').innerHTML = '<div class="msg sys" id="empty">Чат очищен. Жми «Начать».</div>';
+};
+</script>
 </body>
 </html>
