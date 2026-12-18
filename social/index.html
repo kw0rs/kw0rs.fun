@@ -7,15 +7,15 @@
 
     <meta property="og:title" content="Академия имени Вильяма Кворса">
     <meta property="og:description" content="Блин, а прикольный сайтик так-то.">
-    <meta property="og:image" content="https://kw0rs.fun/icon/williamkw0rs.jpg">
-    <meta property="og:url" content="https://kw0rs.fun/social">
+    <meta property="og:image" content="https://kw0rs.com/icon/williamkw0rs.jpg">
+    <meta property="og:url" content="https://kw0rs.com/social">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Академия Кворса">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Академия имени Вильяма Кворса">
     <meta name="twitter:description" content="Блин, а прикольный сайтик так-то.">
-    <meta name="twitter:image" content="https://kw0rs.fun/icon/williamkw0rs.jpg">
+    <meta name="twitter:image" content="https://kw0rs.com/icon/williamkw0rs.jpg">
 
     <link rel="icon" type="image/png" sizes="32x32" href="/icon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/icon/favicon-16x16.png">
@@ -27,8 +27,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 
     <script>
-    if (location.hostname === 'www.kw0rs.fun') {
-        window.location.href = 'https://kw0rs.fun' + location.pathname;
+    if (['www.kw0rs.com', 'kw0rs.fun', 'www.kw0rs.fun', 'kw0rs.uno', 'www.kw0rs.uno'].includes(location.hostname)) {
+        window.location.replace('https://kw0rs.com' + location.pathname + location.search + location.hash);
     }
     </script>
 
@@ -157,6 +157,11 @@
         .back-link:hover {
             border-color: var(--laser-red);
             color: var(--laser-red);
+        }
+
+        :focus-visible { outline: 2px solid #ff052b; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
         }
     </style>
 </head>
