@@ -9,7 +9,7 @@
     <meta property="og:title" content="Академия имени Вильяма Кворса">
     <meta property="og:description" content="Блин, а прикольный сайтик так-то.">
     <meta property="og:image" content="https://kw0rs.com/icon/williamkw0rs.jpg">
-    <meta property="og:url" content="https://kw0rs.com/social">
+    <meta property="og:url" content="https://kw0rs.com/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Академия Кворса">
     
@@ -27,12 +27,12 @@
     <link rel="shortcut icon" href="/icon/favicon.ico">
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght400;700;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 
     <!-- Перегонка www на без www -->
     <script>
-    if (location.hostname === 'www.kw0rs.fun') {
-        window.location.href = 'https://kw0rs.fun' + location.pathname;
+    if (['www.kw0rs.com', 'kw0rs.fun', 'www.kw0rs.fun', 'kw0rs.uno', 'www.kw0rs.uno'].includes(location.hostname)) {
+        window.location.replace('https://kw0rs.com' + location.pathname + location.search + location.hash);
     }
     </script>
 
@@ -134,6 +134,11 @@
         ::-webkit-scrollbar-track { background: var(--core-black); }
         ::-webkit-scrollbar-thumb { background: #222; }
         ::-webkit-scrollbar-thumb:hover { background: var(--laser-red); }
+
+        :focus-visible { outline: 2px solid #ff052b; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+        }
     </style>
 </head>
 <body>

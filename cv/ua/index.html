@@ -358,14 +358,19 @@
             font-size: 14px;
             line-height: 1.5;
         }
+
+        :focus-visible { outline: 2px solid #ff052b; outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="language-switcher">
-            <a href="https://kw0rs.uno/cv/ru" class="lang-btn">RU</a>
-            <a href="https://kw0rs.uno/cv/en" class="lang-btn">EN</a>
-            <a href="https://kw0rs.uno/cv/ua" class="lang-btn active">UA</a>
+            <a href="/cv/ru" class="lang-btn">RU</a>
+            <a href="/cv/en" class="lang-btn">EN</a>
+            <a href="/cv/ua" class="lang-btn active">UA</a>
         </div>
         
         <div class="header">
